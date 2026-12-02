@@ -315,7 +315,8 @@ function getStageWords(day) {
 // 표시: *세게 읽는 음절*, [소리 안 나는 글자], · 음절 나눔
 function getWordCard(w) {
   const lv = (typeof WORD_CARDS !== "undefined" && WORD_CARDS[w.level]) || {};
-  const c = lv[`${w.word}|${w.pos}`];
+  // 같은 낱말·품사가 뜻만 다른 경우(rest, rock 등)는 뜻까지 붙인 열쇠가 따로 있음
+  const c = lv[`${w.word}|${w.pos}|${w.meaning}`] || lv[`${w.word}|${w.pos}`];
   return c ? { marks: c[0], ex: c[1], ko: c[2] } : null;
 }
 

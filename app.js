@@ -311,6 +311,39 @@ function getStageWords(day) {
   return st ? st.words : [];
 }
 
+// 낱말 카드의 발음 표시와 예문 (cards.js 의 WORD_CARDS, 아직 없는 낱말은 null)
+// 표시: *세게 읽는 음절*, [소리 안 나는 글자], · 음절 나눔
+function getWordCard(w) {
+  const lv = (typeof WORD_CARDS !== "undefined" && WORD_CARDS[w.level]) || {};
+  const c = lv[`${w.word}|${w.pos}`];
+  return c ? { marks: c[0], ex: c[1], ko: c[2] } : null;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+}
+
+// 점(·)은 CSS로 그려서 글자로는 낱말 그대로 남김 (복사·읽어 주기에 안 섞이게)
+function formatMarks(marks) {
+  return escapeHtml(marks)
+    .replace(/\*(.+?)\*/g, '<b class="font-black">$1</b>')
+    .replace(/\[(.+?)\]/g, '<span class="syl-silent">$1</span>')
+    .replace(/·/g, '<span class="syl-dot"></span>');
+}
+
+// 예문 속 표제어(변한 꼴 포함)를 굵게
+function formatExample(ex, word) {
+  const safe = escapeHtml(ex);
+  const stem = word.split(/[ ,]/)[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if (!stem) return safe;
+  // make → making, happy → happier 처럼 끝 글자가 바뀌는 꼴도 찾음
+  for (const st of [stem, stem.length > 3 ? stem.replace(/[ey]$/i, "") : stem]) {
+    const re = new RegExp(`(^|[^A-Za-z])(${st}[A-Za-z']*)`, "i");
+    if (re.test(safe)) return safe.replace(re, '$1<b>$2</b>');
+  }
+  return safe;
+}
+
 // 매번 새로 섞기 (퀴즈 순서, 게임 보기, 짝맞추기 판). Stage 구성용 고정 섞기(seededShuffle)와 별개
 function randomShuffle(array) {
   const copy = [...array];

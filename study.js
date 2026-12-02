@@ -54,7 +54,18 @@ function renderStudyCard() {
 
   document.getElementById("study-card-counter").textContent = `${currentStudyIndex + 1} / ${total}`;
   document.getElementById("study-card-pos-badge").textContent = `${getKoreanPos(cur.pos)} · ${cur.level}`;
-  document.getElementById("study-card-word").textContent = cur.word;
+  const card = getWordCard(cur);
+  const wordEl = document.getElementById("study-card-word");
+  wordEl.classList.toggle("font-extrabold", !card);
+  wordEl.classList.toggle("font-medium", !!card);
+  if (card) wordEl.innerHTML = formatMarks(card.marks);
+  else wordEl.textContent = cur.word;
+  const exEl = document.getElementById("study-card-example");
+  exEl.classList.toggle("hidden", !card);
+  if (card) {
+    document.getElementById("study-card-example-en").innerHTML = formatExample(card.ex, cur.word);
+    document.getElementById("study-card-example-ko").textContent = card.ko;
+  }
   document.getElementById("study-card-ipa").textContent = cur.ipa || "";
   document.getElementById("study-card-meaning").textContent = cur.meaning;
 

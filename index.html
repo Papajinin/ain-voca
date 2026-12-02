@@ -16,7 +16,7 @@
   <script>
     // 새 버전 스스로 받기 (Todo·Cost·Days·Line과 같음): 켤 때 서버의 version.txt 숫자가 아래 APP_VERSION보다 크면
     // 새 화면 파일을 받아 한 번 새로고침. 올릴 때마다 두 숫자를 같이 올린다
-    const APP_VERSION = 12;
+    const APP_VERSION = 13;
     (function () {
       const t0 = Date.now();
       const key = 'ainVoca.updated'; // 같은 버전으로 두 번 새로고침하지 않게
@@ -38,7 +38,7 @@
   <script>if (window.tailwind) tailwind.config = { darkMode: 'class' };</script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
-  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="stylesheet" href="./style.css?v=15">
 </head>
 <body class="theme-ios min-h-screen flex justify-center items-start antialiased selection:bg-blue-200">
   <script>
@@ -331,6 +331,10 @@
           <div class="w-16 h-0.5 bg-black/5 dark:bg-white/10 my-2"></div>
           <div id="study-card-meaning" class="text-2xl font-black theme-primary-text mt-3">
             사과
+          </div>
+          <div id="study-card-example" class="hidden w-full mt-5 pt-4 border-t theme-border text-left">
+            <div id="study-card-example-en" class="text-base font-semibold"></div>
+            <div id="study-card-example-ko" class="text-sm theme-sub-text mt-1"></div>
           </div>
         </div>
 
@@ -675,11 +679,12 @@
        파일을 수정하면 해당 줄의 ?v= 숫자를 1 올려 주세요. (README.md 참고) -->
   <script src="./words.js?v=2"></script>
   <script src="./stages.js?v=1"></script>
-  <script src="./app.js?v=16"></script>
+  <script src="./cards.js?v=1"></script>
+  <script src="./app.js?v=17"></script>
   <script src="./category.js?v=3"></script>
   <script src="./pos-guide.js?v=2"></script>
   <script src="./days.js?v=11"></script>
-  <script src="./study.js?v=13"></script>
+  <script src="./study.js?v=14"></script>
   <script src="./match.js?v=6"></script>
   <script src="./quiz.js?v=14"></script>
   <script src="./result.js?v=13"></script>

@@ -156,3 +156,7 @@ body.theme-paper   { --rally-board: #2c363b; --rally-score: #d5c57d; --rally-ok:
 @keyframes rallyBlink { 50% { opacity: .35; } }
 @keyframes rallySpin { from { transform: rotate(-200deg) scale(.5); } }
 @media (prefers-reduced-motion: reduce) { .rally-pts b.flip, .rally-mp, .rally-ball-big { animation: none; } }
+
+/* 낱말 카드 발음 표시 (app.js formatMarks): 음절 점, 소리 안 나는 글자 */
+.syl-dot::before { content: "·"; padding: 0 .08em; opacity: .45; font-weight: 400; }
+.syl-silent { opacity: .35; }

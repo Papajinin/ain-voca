@@ -14,7 +14,8 @@ function renderHome() {
 
   const words = getWordsForCategory(state.selectedLevel, state.selectedPosGroup);
   const totalWords = words.length;
-  const totalDays = Math.ceil(totalWords / state.wordsPerDay);
+  const stages = getThemeStages(state.selectedLevel, state.selectedPosGroup);
+  const totalDays = stages.length;
 
   const currentGroup = POS_GROUPS.find(g => g.id === state.selectedPosGroup);
   const groupName = currentGroup ? currentGroup.name : "명사";
@@ -31,7 +32,7 @@ function renderHome() {
   document.getElementById("txt-progress-summary").textContent = `${clearedCount} / ${totalDays} Stage 완료`;
   document.getElementById("txt-progress-pct").textContent = `${pct}%`;
   document.getElementById("txt-total-words-count").textContent = `총 ${totalWords}개 단어`;
-  document.getElementById("txt-words-per-day-badge").textContent = `세트당 ${state.wordsPerDay}개씩 (랜덤 배정)`;
+  document.getElementById("txt-words-per-day-badge").textContent = `주제별 ${totalDays}개 Stage`;
 
   const btnEnKo = document.getElementById("btn-mode-en-ko");
   const btnKoEn = document.getElementById("btn-mode-ko-en");
@@ -54,8 +55,7 @@ function renderHome() {
     const card = document.createElement("div");
     card.className = `theme-card p-4 rounded-2xl border theme-border flex items-center justify-between scale-card ${isUnlocked ? 'cursor-pointer' : 'opacity-60 cursor-not-allowed'}`;
 
-    const startWord = (day - 1) * state.wordsPerDay + 1;
-    const endWord = Math.min(day * state.wordsPerDay, totalWords);
+    const stage = stages[day - 1];
 
     card.innerHTML = `
       <div class="flex items-center space-x-3">
@@ -67,7 +67,7 @@ function renderHome() {
             <span>Stage ${day}</span>
             ${isCleared ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 font-bold">클리어</span>' : ''}
           </div>
-          <div class="text-[11px] theme-sub-text mt-0.5">${startWord}번 ~ ${endWord}번 단어</div>
+          <div class="text-[11px] theme-sub-text mt-0.5">${stage.name} · ${stage.words.length}개</div>
         </div>
       </div>
       <div>

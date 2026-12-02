@@ -1,5 +1,5 @@
 // ==========================================================
-// settings.js : ⑨ 설정 화면 (테마, 다크모드 연동, 세트 크기, 음성, 백업/복원/초기화)
+// settings.js : ⑨ 설정 화면 (테마, 다크모드 연동, 음성, 백업/복원/초기화)
 // 헤더의 설정(톱니바퀴) 버튼도 여기서 연결합니다.
 // 테마 색상 자체는 style.css 에서 고칩니다.
 // ==========================================================
@@ -11,15 +11,6 @@ function initSettingsScreen() {
     document.getElementById("lbl-voice-speed").textContent = `${state.ttsSpeed}x`;
     document.getElementById("setting-auto-dark").checked = state.autoDark;
     if (typeof renderCloudStatus === "function") renderCloudStatus();   // 자동 저장 칸 (sync.js)
-
-    document.querySelectorAll(".btn-wpd").forEach(b => {
-      const c = parseInt(b.getAttribute("data-count"), 10);
-      if (c === state.wordsPerDay) {
-        b.className = "btn-wpd px-4 py-2 rounded-xl border theme-border font-bold text-xs flex-1 theme-primary-bg text-white";
-      } else {
-        b.className = "btn-wpd px-4 py-2 rounded-xl border theme-border font-bold text-xs flex-1";
-      }
-    });
 
     switchView("view-settings");
   };
@@ -36,18 +27,6 @@ function initSettingsScreen() {
         document.getElementById("setting-auto-dark").checked = false;
       }
       applyTheme(th);
-    };
-  });
-
-  document.querySelectorAll(".btn-wpd").forEach(btn => {
-    btn.onclick = () => {
-      const count = parseInt(btn.getAttribute("data-count"), 10);
-      state.wordsPerDay = count;
-      saveState();
-      document.querySelectorAll(".btn-wpd").forEach(b => {
-        b.className = "btn-wpd px-4 py-2 rounded-xl border theme-border font-bold text-xs flex-1";
-      });
-      btn.className = "btn-wpd px-4 py-2 rounded-xl border theme-border font-bold text-xs flex-1 theme-primary-bg text-white";
     };
   });
 

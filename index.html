@@ -16,7 +16,7 @@
   <script>
     // 새 버전 스스로 받기 (Todo·Cost·Days·Line과 같음): 켤 때 서버의 version.txt 숫자가 아래 APP_VERSION보다 크면
     // 새 화면 파일을 받아 한 번 새로고침. 올릴 때마다 두 숫자를 같이 올린다
-    const APP_VERSION = 11;
+    const APP_VERSION = 12;
     (function () {
       const t0 = Date.now();
       const key = 'ainVoca.updated'; // 같은 버전으로 두 번 새로고침하지 않게
@@ -284,7 +284,7 @@
       <div class="flex-1 flex flex-col space-y-2.5 overflow-y-auto pb-4">
         <div class="text-xs font-bold px-1 theme-sub-text flex justify-between items-center">
           <span>학습 단계 (Stage)</span>
-          <span class="text-[11px] font-normal" id="txt-words-per-day-badge">세트당 10개씩 (랜덤 배정)</span>
+          <span class="text-[11px] font-normal" id="txt-words-per-day-badge">주제별 Stage</span>
         </div>
         <div id="day-list" class="space-y-2.5"></div>
       </div>
@@ -565,16 +565,6 @@
           </div>
         </div>
 
-        <div>
-          <label class="block font-bold text-xs theme-sub-text uppercase tracking-wider mb-2">세트당 단어 개수</label>
-          <div class="flex items-center space-x-2">
-            <button class="btn-wpd px-4 py-2 rounded-xl border theme-border font-bold text-xs flex-1 theme-primary-bg text-white" data-count="10">10개</button>
-            <button class="btn-wpd px-4 py-2 rounded-xl border theme-border font-bold text-xs flex-1" data-count="15">15개</button>
-            <button class="btn-wpd px-4 py-2 rounded-xl border theme-border font-bold text-xs flex-1" data-count="20">20개</button>
-          </div>
-          <p class="text-[11px] theme-sub-text mt-1.5 px-1">세트 크기마다 Stage 구성이 달라 진도는 크기별로 따로 저장됩니다.</p>
-        </div>
-
         <div class="space-y-3">
           <label class="block font-bold text-xs theme-sub-text uppercase tracking-wider">원어민 발음 (TTS) 설정</label>
           <div>
@@ -684,17 +674,18 @@
   <!-- ===== 스크립트: 순서가 중요합니다 (words → app → 화면별 → main) =====
        파일을 수정하면 해당 줄의 ?v= 숫자를 1 올려 주세요. (README.md 참고) -->
   <script src="./words.js?v=2"></script>
-  <script src="./app.js?v=15"></script>
+  <script src="./stages.js?v=1"></script>
+  <script src="./app.js?v=16"></script>
   <script src="./category.js?v=3"></script>
   <script src="./pos-guide.js?v=2"></script>
-  <script src="./days.js?v=10"></script>
+  <script src="./days.js?v=11"></script>
   <script src="./study.js?v=13"></script>
-  <script src="./match.js?v=5"></script>
+  <script src="./match.js?v=6"></script>
   <script src="./quiz.js?v=14"></script>
   <script src="./result.js?v=13"></script>
   <script src="./notebook.js?v=1"></script>
   <script src="./challenge.js?v=14"></script>
-  <script src="./settings.js?v=5"></script>
+  <script src="./settings.js?v=6"></script>
   <!-- 클라우드 자동 저장: Firebase(구글) 프로그램 → sync.js. 인터넷이 없어 못 받아 와도 앱은 폰 저장으로 동작 -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>

@@ -29,7 +29,7 @@ let matchTimeouts = [];
 function matchEl() { return document.getElementById("study-area-match"); }
 
 function matchBestKey() {
-  return `${state.selectedLevel}|${state.selectedPosGroup}|${state.wordsPerDay}|${currentStudyDay}`;
+  return `${state.selectedLevel}|${state.selectedPosGroup}|t|${currentStudyDay}`;
 }
 function getMatchBest() {
   return loadMatchBestAll()[matchBestKey()] ?? null;

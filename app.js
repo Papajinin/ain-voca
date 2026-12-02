@@ -2,7 +2,7 @@
 // app.js : 여러 화면이 함께 쓰는 공통 기능
 //  - 품사 그룹 정의, 저장소(localStorage) 읽기/쓰기, 백업 검증
 //  - 단어 데이터 읽기, 발음(TTS), 화면 전환, 테마 적용
-//  - 카테고리별 단어 목록과 Stage(코드 안에서는 day) 진도 키 계산
+//  - 카테고리별 주제 Stage(코드 안에서는 day) 목록과 진도 키 계산
 // 저장 키 STORAGE_KEY 와 state 의 항목 이름은 바꾸지 마세요.
 // (바꾸면 기존 진도·오답노트·설정을 읽지 못합니다)
 // ==========================================================
@@ -270,30 +270,45 @@ function refreshTheme() {
   setBodyTheme(state.autoDark && isSystemDark() ? "theme-dark" : state.theme);
 }
 
-function getWordsForCategory(level, posGroupId) {
-  const group = POS_GROUPS.find(g => g.id === posGroupId);
-  if (!group) return [];
-  const filtered = allWords.filter(w => {
-    const matchLevel = w.level.toUpperCase() === level.toUpperCase();
-    const matchPos = group.subList.includes(w.pos);
-    return matchLevel && matchPos;
+// 카테고리(레벨 × 품사 그룹)의 주제별 Stage 목록 [{ name, words }] (stages.js 의 THEME_STAGES)
+// 같은 단어·품사가 두 번 있으면(뜻이 다름) 아직 안 쓴 것부터 차례로 짝지음
+const themeStageCache = {};
+function getThemeStages(level, posGroupId) {
+  const cacheKey = `${level}_${posGroupId}`;
+  if (themeStageCache[cacheKey]) return themeStageCache[cacheKey];
+  const rows = (THEME_STAGES[level] || {})[posGroupId] || [];
+  const pool = {};
+  allWords.forEach(w => {
+    if (w.level !== level) return;
+    const k = `${w.word}|${w.pos}`;
+    (pool[k] = pool[k] || []).push(w);
   });
-  return seededShuffle(filtered, 20261009);
+  const result = rows.map(([name, keys]) => ({
+    name,
+    words: keys.map(k => (pool[k] || []).shift()).filter(Boolean)
+  }));
+  themeStageCache[cacheKey] = result;
+  return result;
 }
 
+function getWordsForCategory(level, posGroupId) {
+  return getThemeStages(level, posGroupId).flatMap(s => s.words);
+}
+
+// 주제 Stage는 세트 크기 자리에 "t"를 씀 (예전 10/15/20개 진도 기록은 지우지 않고 그대로 둠)
 function getClearKey(mode, level, posGroup, day) {
-  return `${mode}_${level}_${posGroup}_${state.wordsPerDay}_${day}`;
+  return `${mode}_${level}_${posGroup}_t_${day}`;
 }
 
 // 지금 고른 레벨·품사 그룹의 Stage 수
 function getTotalDays() {
-  return Math.ceil(getWordsForCategory(state.selectedLevel, state.selectedPosGroup).length / state.wordsPerDay);
+  return getThemeStages(state.selectedLevel, state.selectedPosGroup).length;
 }
 
 // 지금 고른 레벨·품사 그룹의 day번 Stage 단어
 function getStageWords(day) {
-  const start = (day - 1) * state.wordsPerDay;
-  return getWordsForCategory(state.selectedLevel, state.selectedPosGroup).slice(start, start + state.wordsPerDay);
+  const st = getThemeStages(state.selectedLevel, state.selectedPosGroup)[day - 1];
+  return st ? st.words : [];
 }
 
 // 매번 새로 섞기 (퀴즈 순서, 게임 보기, 짝맞추기 판). Stage 구성용 고정 섞기(seededShuffle)와 별개

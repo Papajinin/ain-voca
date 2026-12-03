@@ -221,7 +221,11 @@ function playTTS(text) {
 }
 
 function switchView(viewId) {
-  if (viewId !== "view-quiz") cancelPendingAnswer();
+  if (viewId !== "view-quiz") {
+    cancelPendingAnswer();
+    document.body.classList.remove("kb-up");   // 입력 중에 나가도 좁은 화면이 남지 않게 (quiz.js)
+    document.body.style.removeProperty("--vvh");
+  }
   document.getElementById("puzzle-fullscreen").classList.add("hidden");
   const views = [
     "view-challenge", "view-puzzle",

@@ -400,3 +400,27 @@ function initQuizScreen() {
     else processSpellingCheck();
   });
 }
+
+// ---------- 키보드가 올라오면 테스트 화면을 좁게 (style.css의 kb-up) ----------
+// 아이폰은 키보드가 올라오면 화면을 위로 밀어 문제가 가려짐 → 터치 기기에서 입력칸에 들어가면
+// 카드를 맨 위로 붙이고, 화면 높이를 키보드 위 남은 공간(visualViewport)에 맞춤
+(function setupKeyboardCompact() {
+  const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  if (!touch) return;
+  const vv = window.visualViewport;
+  const fit = () => {
+    if (!document.body.classList.contains("kb-up")) return;
+    if (vv) document.body.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
+    window.scrollTo(0, 0);
+  };
+  document.addEventListener("focusin", e => {
+    if (e.target && e.target.id === "quiz-spell-input") { document.body.classList.add("kb-up"); fit(); }
+  });
+  document.addEventListener("focusout", e => {
+    if (e.target && e.target.id === "quiz-spell-input") {
+      document.body.classList.remove("kb-up");
+      document.body.style.removeProperty("--vvh");
+    }
+  });
+  if (vv) { vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
+})();

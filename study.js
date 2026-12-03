@@ -65,6 +65,7 @@ function renderStudyCard() {
   if (card) {
     document.getElementById("study-card-example-en").innerHTML = formatExample(card.ex, cur.word);
     document.getElementById("study-card-example-ko").textContent = card.ko;
+    document.getElementById("btn-study-play-example").onclick = () => playTTS(card.ex);   // 예문은 누를 때만 읽음
   }
   document.getElementById("study-card-ipa").textContent = cur.ipa || "";
   document.getElementById("study-card-meaning").textContent = cur.meaning;

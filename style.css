@@ -160,3 +160,22 @@ body.theme-paper   { --rally-board: #2c363b; --rally-score: #d5c57d; --rally-ok:
 /* 낱말 카드 발음 표시 (app.js formatMarks): 음절 점, 소리 안 나는 글자 */
 .syl-dot::before { content: "·"; padding: 0 .08em; opacity: .45; font-weight: 400; }
 .syl-silent { opacity: .35; }
+
+/* ---------- 테스트 입력 중 키보드가 올라왔을 때 (quiz.js의 kb-up) ----------
+   키보드 위 남은 공간(--vvh)에 문제·입력칸·버튼이 다 들어가게: 위 제목 숨김, 카드는 맨 위, 빈칸 줄임 */
+body.kb-up #app-container { height: var(--vvh, 100vh); min-height: 0; padding-bottom: 8px; overflow: hidden; }
+body.kb-up #app-container > header { display: none; }
+body.kb-up #view-quiz { padding-top: 8px; }
+body.kb-up #view-quiz > div:first-child { padding-bottom: 8px; }
+body.kb-up #view-quiz > div.flex-1 { justify-content: flex-start; margin-top: 0; margin-bottom: 8px; }
+body.kb-up #view-quiz > div > .theme-card { padding-top: 12px; padding-bottom: 10px; }
+body.kb-up #view-quiz > div > .theme-card > .my-6 { margin-top: 8px; margin-bottom: 8px; }
+body.kb-up #quiz-pos-badge { margin-bottom: 6px; }
+body.kb-up #quiz-answer-container { min-height: 0; }
+body.kb-up #quiz-hidden-placeholder { display: none; }
+body.kb-up #quiz-typing-container { margin-top: 0; }
+body.kb-up #quiz-feedback-msg { margin-top: 4px; }
+body.kb-up .rally-board { padding-top: 4px; padding-bottom: 6px; gap: 2px; }
+/* 복습 테스트(점수판)는 더 좁게: 맨 위 줄(✕)·점수판 머리글·아랫줄은 입력하는 동안만 숨김 (점수는 보임) */
+body.kb-up #view-quiz.rally-on > div:first-child { display: none; }
+body.kb-up .rally-cap, body.kb-up .rally-head, body.kb-up .rally-foot { display: none; }
